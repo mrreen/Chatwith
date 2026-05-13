@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vibe — Chat with Friends</title>
+  <link rel="stylesheet" href="css/auth.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div class="bg-grid"></div>
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+
+  <main class="auth-container">
+    <div class="auth-card">
+      <div class="brand">
+        <div class="brand-icon">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+            <path d="M4 6C4 4.895 4.895 4 6 4H22C23.105 4 24 4.895 24 6V18C24 19.105 23.105 20 22 20H16L10 24V20H6C4.895 20 4 19.105 4 18V6Z" fill="currentColor"/>
+          </svg>
+        </div>
+        <span class="brand-name">Vibe</span>
+      </div>
+
+      <h1 class="auth-title">Welcome back</h1>
+      <p class="auth-sub">Sign in to chat with your friends</p>
+
+      <div id="tab-bar" class="tab-bar">
+        <button class="tab active" data-tab="login">Sign In</button>
+        <button class="tab" data-tab="signup">Sign Up</button>
+      </div>
+
+      <!-- LOGIN -->
+      <div id="login-form" class="form-section">
+        <div class="field">
+          <label>Email</label>
+          <input type="email" id="login-email" placeholder="you@example.com" autocomplete="email" />
+        </div>
+        <div class="field">
+          <label>Password</label>
+          <input type="password" id="login-password" placeholder="••••••••" autocomplete="current-password" />
+        </div>
+        <button class="btn-primary" id="login-btn">Sign In</button>
+        <p class="form-note"><a href="#" id="forgot-link">Forgot password?</a></p>
+      </div>
+
+      <!-- SIGNUP -->
+      <div id="signup-form" class="form-section hidden">
+        <div class="field">
+          <label>Display Name</label>
+          <input type="text" id="signup-name" placeholder="Your name" autocomplete="name" />
+        </div>
+        <div class="field">
+          <label>Email</label>
+          <input type="email" id="signup-email" placeholder="you@example.com" autocomplete="email" />
+        </div>
+        <div class="field">
+          <label>Password</label>
+          <input type="password" id="signup-password" placeholder="Min. 6 characters" autocomplete="new-password" />
+        </div>
+        <button class="btn-primary" id="signup-btn">Create Account</button>
+      </div>
+
+      <!-- FORGOT PASSWORD -->
+      <div id="forgot-form" class="form-section hidden">
+        <p class="form-note" style="margin-bottom:16px">Enter your email and we'll send a reset link.</p>
+        <div class="field">
+          <label>Email</label>
+          <input type="email" id="forgot-email" placeholder="you@example.com" />
+        </div>
+        <button class="btn-primary" id="forgot-btn">Send Reset Link</button>
+        <p class="form-note"><a href="#" id="back-link">← Back to sign in</a></p>
+      </div>
+
+      <div id="auth-message" class="auth-message hidden"></div>
+    </div>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>
